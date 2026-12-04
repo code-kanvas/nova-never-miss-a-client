@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7556e8">
+  <meta name="description" content="Nova keeps every client conversation and follow-up in one happy place.">
+  <title>Nova — Never Miss a Client ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Nova home">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">Nova<span class="brand-sparkle">✦</span><small>Never Miss a Client ✨</small></span>
+    </a>
+    <div class="header-actions">
+      <label class="search-wrap" for="search-input">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Search clients by name..." autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <button class="button button-white" id="add-client-button"><span>＋</span> Add client</button>
+      <button class="mobile-add" id="mobile-add-button" aria-label="Add client">＋</button>
+      <div class="profile-menu-wrap">
+        <button class="header-profile" id="profile-menu-button" aria-label="Open profile menu" aria-expanded="false">
+          <span class="header-profile-photo" id="header-profile-photo">V</span><span class="profile-menu-chevron">⌄</span>
+        </button>
+        <div class="profile-dropdown hidden" id="profile-dropdown">
+          <div class="dropdown-greeting"><strong id="dropdown-name">Vinni</strong><span>YOUR NOVA SPACE</span></div>
+          <button data-view="profile">👤 <span>My profile</span></button>
+          <button data-view="settings">⚙️ <span>Settings</span></button>
+          <div class="dropdown-divider"></div>
+          <button id="logout-button" class="logout-option">↪ <span>Log out</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="dashboard-view">
+    <nav class="stories-bar" aria-label="Quick client stories">
+      <button class="story-button" type="button" data-story-filter="TODAY">
+        <span class="story-circle story-follow-up"><span>🔔</span></span>
+        <span class="story-label">Today follow-up</span>
+        <span class="story-count" id="story-today-count">0 due</span>
+      </button>
+      <button class="story-button" type="button" data-story-filter="PENDING_PAYMENT">
+        <span class="story-circle story-payment"><span>₹</span></span>
+        <span class="story-label">Payment pending</span>
+        <span class="story-count" id="story-pending-count">0 clients</span>
+      </button>
+      <button class="story-button" type="button" id="story-add-client">
+        <span class="story-circle story-new-client"><span>＋</span></span>
+        <span class="story-label">New client</span>
+        <span class="story-count" id="story-new-count">Add someone</span>
+      </button>
+    </nav>
+    <section class="welcome-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE BUSINESS, BUTTERFLYING</div>
+        <h1>Good things grow<br><span>one follow-up at a time.</span> <span class="heading-sparkle">✦</span></h1>
+        <p class="welcome-copy">Your clients, conversations &amp; next big yes — all in one happy place.</p>
+      </div>
+      <div class="date-note"><span class="date-icon">☀️</span><span id="today-label"></span></div>
+    </section>
+
+    <section class="today-followups-banner" aria-labelledby="today-followups-title">
+      <div class="today-followups-heading">
+        <span class="today-bell">🔔</span>
+        <div><h2 id="today-followups-title">Today's follow-ups</h2><p>A little hello today can make someone's day.</p></div>
+        <span class="today-followups-count" id="today-followups-banner-count">0</span>
+      </div>
+      <div class="today-followups-list" id="today-followup-list"></div>
+      <p class="today-followups-empty hidden" id="today-followups-empty">You're all caught up — no follow-ups due today ✨</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Client overview">
+      <article class="stat-card stat-blue"><span class="stat-icon">👥</span><span class="stat-label">Total clients</span><strong id="total-count">0</strong><span class="stat-foot">Your people, all here</span><span class="stat-decoration">✦</span></article>
+      <article class="stat-card stat-orange"><span class="stat-icon">🔔</span><span class="stat-label">Today's follow-ups</span><strong id="today-count">0</strong><span class="stat-foot">Little hello, big impact</span><span class="stat-decoration">✹</span></article>
+      <article class="stat-card stat-pink"><span class="stat-icon">⭐</span><span class="stat-label">Interested</span><strong id="interested-count">0</strong><span class="stat-foot">Getting closer to a yes</span><span class="stat-decoration">✦</span></article>
+      <article class="stat-card stat-green"><span class="stat-icon">🎉</span><span class="stat-label">Deal done</span><strong id="deal-count">0</strong><span class="stat-foot">Big wins worth celebrating</span><span class="stat-decoration">✳</span></article>
+      <article class="stat-card stat-earning"><span class="stat-icon">📈</span><span class="stat-label">This month earning</span><strong id="month-earning">₹0</strong><span class="stat-foot">Invoiced this month</span><span class="stat-decoration">✦</span></article>
+      <article class="stat-card stat-pending"><span class="stat-icon">💸</span><span class="stat-label">Pending payments</span><strong id="pending-total">₹0</strong><span class="stat-foot">Still to come your way</span><span class="stat-decoration">✦</span></article>
+    </section>
+
+    <section class="clients-section" id="clients-section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-eyebrow">THE GOOD STUFF</div>
+          <h2>Your client circle <span class="title-count" id="visible-count">0</span></h2>
+        </div>
+        <button class="text-button" id="sort-button" title="Sort by next follow-up">↑ Next follow-up <span>⌄</span></button>
+      </div>
+      <nav class="filter-row" aria-label="Filter clients">
+        <button class="filter-chip active" data-filter="ALL">All <span>✦</span></button>
+        <button class="filter-chip" data-filter="TODAY">Today <span class="chip-dot chip-orange"></span></button>
+        <button class="filter-chip" data-filter="INTERESTED">Interested <span class="chip-dot chip-pink"></span></button>
+        <button class="filter-chip" data-filter="PENDING_PAYMENT">Pending payment <span class="chip-dot chip-red"></span></button>
+        <button class="filter-chip" data-filter="DEAL_DONE">Deal done <span class="chip-dot chip-green"></span></button>
+        <button class="filter-chip" data-filter="FOLLOW_UP">Follow-up <span class="chip-dot chip-violet"></span></button>
+      </nav>
+      <div class="client-grid" id="client-grid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <span>🪴</span><h3>No clients in this little corner</h3><p>Try another filter or add someone new to your circle.</p>
+        <button class="button button-primary" id="empty-add-button">＋ Add your first client</button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>Made with a little magic <b>✦</b></span><span>Powered by Nexora DigiSolutions ✨ <b>| Guntur</b></span></footer>
+    </section>
+
+    <section class="account-view hidden" id="profile-view" aria-labelledby="profile-page-title">
+      <button class="back-link" data-view="dashboard">← Back to your dashboard</button>
+      <div class="account-page-heading"><div><div class="eyebrow section-eyebrow">YOUR LITTLE CORNER OF NOVA</div><h1 id="profile-page-title">Your profile <span>✦</span></h1><p>Make this space feel a little more like you.</p></div></div>
+      <div class="profile-layout">
+        <article class="profile-preview-card">
+          <div class="profile-cover"><span>✦</span><span>✿</span><span>✧</span></div>
+          <div class="profile-preview-content">
+            <label class="profile-photo-upload" for="profile-photo-input" title="Choose a profile photo">
+              <span class="profile-photo-display" id="profile-photo-display">V</span>
+              <span class="photo-edit-icon">＋</span>
+            </label>
+            <input id="profile-photo-input" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <h2 id="profile-preview-name">Vinni</h2>
+            <div class="profile-preview-business" id="profile-preview-business">Nexora DigiSolutions</div>
+            <p class="profile-preview-bio" id="profile-preview-bio">Your next great connection starts here. ✨</p>
+            <div class="profile-stats">
+              <div><strong id="profile-client-count">0</strong><span>Clients</span></div>
+              <i></i>
+              <div><strong id="profile-deal-count">0</strong><span>Deals done</span></div>
+            </div>
+            <div class="profile-city" id="profile-preview-city">📍 Guntur</div>
+          </div>
+          <div class="profile-preview-footer">A little more you, every day <span>✦</span></div>
+        </article>
+        <form class="account-card profile-edit-card" id="profile-form">
+          <div class="account-card-heading"><div><span class="card-kicker">THE PERSON BEHIND THE MAGIC</span><h2>About you</h2></div><span class="card-heading-icon">💜</span></div>
+          <div class="profile-fields">
+            <label class="field">Your name<input name="name" maxlength="100" placeholder="Vinni"></label>
+            <label class="field">Business name<input name="businessName" maxlength="120" placeholder="Nova / Nexora DigiSolutions"></label>
+            <label class="field">Phone number<input name="phone" type="tel" maxlength="40" placeholder="+91..."></label>
+            <label class="field">Email address<input name="email" type="email" maxlength="160" placeholder="you@example.com"></label>
+            <label class="field">WhatsApp number<input name="whatsapp" type="tel" maxlength="40" placeholder="+91..."></label>
+            <label class="field">City<input name="city" maxlength="100" placeholder="Guntur"></label>
+            <label class="field profile-bio-field">About / bio<textarea name="bio" maxlength="280" rows="3" placeholder="A few words about you and what you love doing..."></textarea><span class="bio-counter" id="bio-counter">0 / 280</span></label>
+          </div>
+          <div class="form-error hidden" id="profile-error" role="alert"></div>
+          <button class="button button-primary save-profile-button" type="submit">Save profile <span>✦</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="account-view hidden" id="settings-view" aria-labelledby="settings-page-title">
+      <button class="back-link" data-view="dashboard">← Back to your dashboard</button>
+      <div class="account-page-heading"><div><div class="eyebrow section-eyebrow">MAKE NOVA YOURS</div><h1 id="settings-page-title">Little settings, <span>big comfort.</span></h1><p>Set the vibe and the details. Nova will remember.</p></div><span class="settings-heading-sparkle">⚙️</span></div>
+      <div class="settings-grid">
+        <article class="account-card settings-card">
+          <div class="account-card-heading"><div><span class="card-kicker">YOUR SPACE, YOUR VIBE</span><h2>Look &amp; feel</h2></div><span class="card-heading-icon">🎨</span></div>
+          <div class="setting-row theme-row"><div class="setting-copy"><strong>App theme</strong><span>Pick your happy colour</span></div><div class="theme-swatches" role="group" aria-label="App theme">
+            <button type="button" class="theme-swatch theme-violet selected" data-theme="violet" aria-label="Violet theme" aria-pressed="true"></button>
+            <button type="button" class="theme-swatch theme-pink" data-theme="pink" aria-label="Pink theme" aria-pressed="false"></button>
+            <button type="button" class="theme-swatch theme-blue" data-theme="blue" aria-label="Blue theme" aria-pressed="false"></button>
+            <button type="button" class="theme-swatch theme-green" data-theme="green" aria-label="Green theme" aria-pressed="false"></button>
+            <button type="button" class="theme-swatch theme-orange" data-theme="orange" aria-label="Orange theme" aria-pressed="false"></button>
+          </div></div>
+          <div class="setting-row"><div class="setting-copy"><strong>Dark mode</strong><span>A softer look for late nights</span></div><label class="toggle-switch"><input id="dark-mode-toggle" type="checkbox" aria-label="Enable dark mode"><span class="toggle-track"></span></label></div>
+          <div class="setting-row setting-select-row"><label class="setting-copy" for="language-select"><strong>Language</strong><span>Choose your Nova language</span></label><select class="setting-select" id="language-select"><option value="en">English</option><option value="te">తెలుగు · Telugu</option><option value="hi">हिन्दी · Hindi</option></select></div>
+        </article>
+
+        <article class="account-card settings-card">
+          <div class="account-card-heading"><div><span class="card-kicker">A LITTLE NUDGE, RIGHT ON TIME</span><h2>Follow-up &amp; WhatsApp</h2></div><span class="card-heading-icon">💌</span></div>
+          <label class="setting-block"><span class="setting-copy"><strong>WhatsApp default message</strong><span>Use [Name] wherever their name should go</span></span><textarea id="whatsapp-message-setting" rows="3" maxlength="500" placeholder="Hi [Name], This is Vinni from Nova ✨"></textarea></label>
+          <div class="setting-row setting-select-row"><label class="setting-copy" for="reminder-time-select"><strong>Follow-up reminder time</strong><span>When your daily nudge should arrive</span></label><select class="setting-select" id="reminder-time-select"><option value="09:00">9:00 AM</option><option value="10:00">10:00 AM</option></select></div>
+        </article>
+
+        <article class="account-card settings-card backup-card">
+          <div class="account-card-heading"><div><span class="card-kicker">YOUR CLIENTS, SAFELY WITH YOU</span><h2>Backup &amp; data</h2></div><span class="card-heading-icon">🧺</span></div>
+          <p class="settings-description">Take a copy of your client list anytime. Excel files open in Microsoft Excel and other spreadsheet apps.</p>
+          <div class="backup-actions"><button class="button export-button" id="export-csv-button">↧ Download CSV</button><button class="button export-button export-excel" id="export-excel-button">▦ Export for Excel</button></div>
+          <div class="danger-zone"><div><strong>Danger zone</strong><span>Permanently remove every client from Nova.</span></div><button class="button danger-button" id="delete-all-clients-button">Delete all clients</button></div>
+        </article>
+
+        <article class="version-card"><span class="version-sparkle">✦</span><div><strong>Nova v1.0</strong><span>Made with a little magic, just for you.</span></div><span class="version-pill">UP TO DATE</span></article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-navigation" aria-label="Main navigation">
+    <button class="bottom-nav-item active" id="bottom-nav-home" type="button" aria-current="page">
+      <span aria-hidden="true">⌂</span><small>Home</small>
+    </button>
+    <button class="bottom-nav-item" id="bottom-nav-clients" type="button">
+      <span aria-hidden="true">♡</span><small>Clients</small>
+    </button>
+    <button class="bottom-nav-add" id="bottom-nav-add" type="button" aria-label="Add client">＋</button>
+    <button class="bottom-nav-item" id="bottom-nav-profile" type="button">
+      <span aria-hidden="true">◉</span><small>Profile</small>
+    </button>
+  </nav>
+
+  <dialog class="client-dialog" id="client-dialog" aria-labelledby="dialog-title">
+    <form class="client-form" id="client-form">
+      <div class="modal-top">
+        <div><span class="modal-kicker">A NEW CONNECTION ✨</span><h2 id="dialog-title">Add your next <span>favorite</span> client</h2></div>
+        <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field field-wide">Client name <span>*</span><input name="name" required maxlength="120" placeholder="e.g. Alex Morgan"></label>
+        <label class="field">Phone number <span>*</span><input name="phone" type="tel" required maxlength="40" placeholder="+91 98765 43210"></label>
+        <label class="field">Company<input name="company" maxlength="120" placeholder="Where they work their magic"></label>
+        <label class="field field-wide">What are they looking for?<input name="requirement" maxlength="240" placeholder="The exciting project or service..."></label>
+        <label class="field">Budget<input name="budget" maxlength="60" placeholder="e.g. ₹45,000"></label>
+        <label class="field">How did you meet?<select name="source"><option value="">Choose a source</option><option>Instagram</option><option>Referral</option><option>Walk-in</option><option>Other</option></select></label>
+        <label class="field">Total amount (₹)<input name="totalAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 45000"></label>
+        <label class="field">Paid amount (₹)<input name="paidAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 12000"></label>
+        <label class="field">Pending amount (₹)<output class="pending-preview" id="pending-amount-preview">₹0</output></label>
+        <fieldset class="field field-wide status-field"><legend>Where are things at?</legend><div class="status-choices">
+          <label class="status-choice status-new"><input type="radio" name="status" value="NEW"><span>💙 New</span></label>
+          <label class="status-choice status-follow"><input type="radio" name="status" value="FOLLOW_UP"><span>🧡 Follow-up</span></label>
+          <label class="status-choice status-interested"><input type="radio" name="status" value="INTERESTED"><span>💜 Interested</span></label>
+          <label class="status-choice status-done"><input type="radio" name="status" value="DEAL_DONE"><span>✅ Deal done</span></label>
+          <label class="status-choice status-lost"><input type="radio" name="status" value="LOST"><span>🌫️ Lost</span></label>
+        </div></fieldset>
+        <label class="field">Next follow-up date &amp; time<input name="followUp" type="datetime-local"></label>
+        <label class="field">A little note<input name="notes" maxlength="500" placeholder="Remember to ask about..."></label>
+      </div>
+      <div class="form-error hidden" id="form-error" role="alert"></div>
+      <button class="button button-primary save-button" type="submit"><span>Save this connection</span><span>✦</span></button>
+    </form>
+  </dialog>
+  <dialog class="invoice-dialog" id="invoice-dialog" aria-labelledby="invoice-dialog-title">
+    <div class="invoice-dialog-shell">
+      <div class="invoice-dialog-header">
+        <div><span class="modal-kicker">A LITTLE PAPERWORK, A BIG WIN ✨</span><h2 id="invoice-dialog-title">Create an invoice</h2></div>
+        <button class="close-button" id="close-invoice-dialog" type="button" aria-label="Close invoice">×</button>
+      </div>
+      <form class="invoice-form" id="invoice-form">
+        <label class="field">Service name<input name="serviceName" required maxlength="160" placeholder="What did you work on?"></label>
+        <div class="invoice-form-row">
+          <label class="field">Amount (₹)<input name="amount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00"></label>
+          <label class="field">GST (%)<input name="gstRate" type="number" min="0" max="100" step="0.01" required value="18"></label>
+        </div>
+        <div class="invoice-total-preview"><span>Estimated total incl. GST</span><strong id="invoice-total-preview">₹0</strong></div>
+        <div class="form-error hidden" id="invoice-form-error" role="alert"></div>
+        <button class="button button-primary invoice-create-button" type="submit">Generate invoice <span>✦</span></button>
+      </form>
+      <section class="invoice-document hidden" id="invoice-document" aria-label="Generated invoice">
+        <header class="invoice-paper-header">
+          <div class="invoice-paper-brand"><span class="invoice-logo">N</span><span><strong>Nexora</strong><small>DigiSolutions</small></span></div>
+          <div class="invoice-heading"><span>INVOICE</span><strong id="invoice-number">NEX-001</strong></div>
+        </header>
+        <div class="invoice-paper-rule"></div>
+        <div class="invoice-meta"><div><small>INVOICE DATE</small><strong id="invoice-date"></strong></div><div><small>BILLED TO</small><strong id="invoice-client-name"></strong></div></div>
+        <div class="invoice-service-row"><div><small>SERVICE</small><strong id="invoice-service-name"></strong></div><div><small>AMOUNT</small><strong id="invoice-amount"></strong></div></div>
+        <div class="invoice-tax-row"><span>GST (<span id="invoice-gst-rate"></span>%)</span><strong id="invoice-gst-amount"></strong></div>
+        <div class="invoice-total-row"><span>Total due</span><strong id="invoice-total"></strong></div>
+        <div class="invoice-thanks">Thank you for choosing Nexora DigiSolutions ✨</div>
+        <div class="invoice-actions no-print"><button class="button button-primary" id="download-invoice-button">↓ Download PDF</button><button class="button invoice-whatsapp-button" id="send-invoice-whatsapp">◉ Send on WhatsApp</button></div>
+      </section>
+    </div>
+  </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
